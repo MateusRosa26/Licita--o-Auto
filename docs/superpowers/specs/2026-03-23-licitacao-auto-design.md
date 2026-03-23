@@ -17,9 +17,13 @@ Cada etapa eh um modulo independente. O script Python eh o orquestrador; o LLM e
 
 ## Etapa 1: Coleta (PNCP API)
 
-- Endpoint: `https://pncp.gov.br/api/` — consulta contratacoes
-- Filtra por `tipoContratacao` = aquisicao
-- Paginacao automatica
+### API
+
+- Endpoint: `https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao`
+- Parametros de busca: `dataInicial` (YYYYMMDD), `dataFinal` (YYYYMMDD), `pagina`, `tamanhoPagina` (default 50)
+- Opcionalamente filtra por `codigoModalidadeContratacao` (6 = pregao eletronico)
+- Filtragem por tipo "aquisicao" eh feita client-side apos receber os resultados (campo `objetoCompra` ou equivalente)
+- Paginacao automatica: percorre todas as paginas ate `totalPaginas`
 
 ### Filtros CLI
 
@@ -30,6 +34,12 @@ Cada etapa eh um modulo independente. O script Python eh o orquestrador; o LLM e
 | `--itens-min` | 1 | Quantidade minima de itens |
 | `--dias-min-pregao` | 10 | Minimo de dias ate o pregao |
 | `--dias-busca` | 2 | Dias pra tras para buscar licitacoes novas |
+| `--uf` | (todos) | Filtro opcional por estado (sigla UF) |
+
+### Tratamento de erros
+
+- PNCP fora do ar: retry com backoff exponencial (3 tentativas, 2s/4s/8s), depois falha com mensagem clara
+- Zero resultados: imprime mensagem informativa e encerra (sem gerar Excel vazio)
 
 ### Output
 
@@ -58,18 +68,23 @@ Recebe JSON bruto de cada licitacao. Retorna JSON estruturado via tool_use:
 
 ### Decisoes
 
-- Claude Haiku (barato, rapido, suficiente para extracao estruturada)
+- Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) — barato, rapido, suficiente para extracao estruturada
 - Structured output via tool_use para garantir JSON valido
-- Batch quando possivel para reduzir custo
+- Uma chamada por licitacao (nao batch) — simplifica tratamento de erro e evita estouro de contexto
+- Licitacoes com 30+ itens: Claude recebe em chunks de 20 itens por chamada
 - `termo_busca` otimizado pelo Claude (inclui "preco atacado")
+- Claude deve normalizar unidades (ex: "Caixa 50un por R$60" → R$1,20/un)
 
 ## Etapa 3: Pesquisa de Precos (Brave Search API)
 
-- Plano gratuito: 2.000 buscas/mes
+- Brave Search API (plano pago a partir de ~$5/mes, ~1.000 queries)
+- Alternativa fallback: SerpAPI (Google Shopping) se Brave nao for suficiente
 - Para cada `termo_busca`, busca top 5 resultados (titulo, snippet, URL)
 - Nao parseia precos — apenas coleta resultados brutos para o Claude interpretar
 - Rate limiting: 1s entre buscas
 - Cache local: JSON por dia, evita rebuscar o mesmo termo
+- Limite de seguranca: max 200 buscas por execucao (flag `--max-buscas`)
+- Sem resultados para um termo: item marcado com `confianca_preco: "sem_dados"` e excluido do calculo de margem
 
 ## Etapa 4: Avaliacao de Margem (Claude Haiku)
 
@@ -133,10 +148,10 @@ O script preenche automaticamente as fases 1-3 da planilha:
 - `Preferencial ME ou MEI` — se aplicavel
 
 **Fase 2 — Pesquisa de preco (automatico):**
-- `Preco total do produto na internet` — custo total estimado
-- `Link do Produto` — fonte principal do preco
-- `Gross Margin R$` — formula `=F-P`
-- `Gross Margin%` — formula `=R/F`
+- `Preco total do produto na internet` (col P) — custo total estimado
+- `Link do Produto` (col Q) — fonte principal do preco
+- `Gross Margin R$` (col R) — formula `=F{row}-P{row}` (Valor Indicado - Preco internet)
+- `Gross Margin%` (col S) — formula `=R{row}/F{row}` (Gross Margin R$ / Valor Indicado)
 
 **Fase 3 — Observacoes (automatico):**
 - `Observacoes/Comentarios` — justificativa do Claude + classificacao
@@ -146,11 +161,15 @@ Todas as colunas restantes ficam em branco para preenchimento manual.
 
 ### Formato
 
-- Mesma aba "Controle Tabela - UTILIZAR ESTE"
-- Cabecalho na linha 12, dados a partir da linha 13
-- Legenda nas linhas 2-6 preservada
+- Copia o template `Licitacoes JVB.xlsx` como base (preserva formatacao, legenda, formulas)
+- Preenche dados a partir da linha 13 (cabecalho na linha 12)
 - Formulas de margem preservadas (nao valores fixos)
 - Arquivo novo por execucao (nao sobrescreve)
+
+### Progresso e logging
+
+- CLI mostra barra de progresso com rich/typer: "Buscando licitacoes... Analisando 15 licitacoes... Pesquisando precos (item 23/47)..."
+- Log detalhado em `output/licitacoes_YYYY-MM-DD.log` para debug
 
 ## Estrutura do Projeto
 
@@ -163,7 +182,8 @@ licitacao-auto/
 │       ├── __init__.py
 │       ├── cli.py          # entry point (typer)
 │       ├── pncp.py         # coleta PNCP API + filtros
-│       ├── analise.py      # Claude: extracao + avaliacao
+│       ├── extracao.py     # Claude: extracao e normalizacao de itens
+│       ├── avaliacao.py    # Claude: avaliacao de margem
 │       ├── pesquisa.py     # Brave Search: precos
 │       ├── excel.py        # geracao planilha formato JVB
 │       └── modelos.py      # dataclasses/Pydantic models
@@ -191,8 +211,9 @@ Configuradas por ultimo. Desenvolvimento usa mocks/fixtures.
 ## Criterio de Viabilidade
 
 Margem ponderada sobre o valor total do edital:
-- Minimo: ~10% de lucro
-- Faixa ideal: 5-30%
+- Minimo para "viavel": >= 10% de lucro
+- Zona "marginal": 5% a 10% (pode valer a pena dependendo do contexto)
+- Faixa tipica esperada: 10-30%
 - Avaliacao considera margem total, nao por item (itens sem margem podem ser compensados por itens com margem alta)
 
 ## Modo de Execucao
