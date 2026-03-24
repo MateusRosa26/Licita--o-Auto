@@ -14,6 +14,13 @@ MAX_RETRIES = 3
 BACKOFF_BASE = 2  # seconds
 
 
+def _gerar_link_pncp(numero_controle: str) -> str:
+    """Generate PNCP portal link from control number."""
+    if not numero_controle:
+        return ""
+    return f"https://pncp.gov.br/app/editais/{numero_controle}"
+
+
 def _parse_licitacao(raw: dict) -> Licitacao:
     """Parse a single PNCP API result into a Licitacao model."""
     orgao = raw.get("orgaoEntidade", {})
@@ -30,7 +37,7 @@ def _parse_licitacao(raw: dict) -> Licitacao:
         valor_estimado=raw.get("valorTotalEstimado") or 0.0,
         data_pregao=dt,
         hora_pregao=time(dt.hour, dt.minute) if dt_str else None,
-        link=raw.get("linkSistemaOrigem") or "",
+        link=raw.get("linkSistemaOrigem") or _gerar_link_pncp(raw.get("numeroControlePNCP") or ""),
         estado=unidade.get("ufSigla") or orgao.get("uf") or "",
         cidade=unidade.get("municipioNome") or orgao.get("municipio") or "",
         preferencial_me_mei=me_mei,

@@ -98,5 +98,13 @@ def gerar_planilha(
         obs = f"[{classificacao_label.get(aval.classificacao, aval.classificacao)}] {aval.justificativa}"
         ws.cell(row=row, column=COL["obs"], value=obs)
 
+    # Clear any leftover template rows after our data
+    next_row = DATA_START_ROW + len(resultados_sorted)
+    for row in range(next_row, next_row + 100):
+        if ws.cell(row=row, column=COL["num"]).value is None and ws.cell(row=row, column=COL["valor"]).value is None:
+            break
+        for col in range(1, 44):
+            ws.cell(row=row, column=col, value=None)
+
     wb.save(output_path)
     return output_path
