@@ -6,7 +6,7 @@ import openpyxl
 from licitacao_auto.excel import gerar_planilha
 from licitacao_auto.modelos import (
     Licitacao, ExtracaoLicitacao, ItemExtraido,
-    AvaliacaoLicitacao, ItemAvaliado,
+    AvaliacaoLicitacao, ItemAvaliado, ResultadoBusca,
 )
 
 
@@ -55,13 +55,21 @@ def _make_pipeline_result():
         classificacao="viavel",
         justificativa="Boa margem em todos os itens.",
     )
-    return licitacao, extracao, avaliacao
+    busca = [
+        ResultadoBusca(
+            termo="caneta preco",
+            resultados=[
+                {"titulo": "Caneta BIC", "snippet": "R$1,20", "url": "https://www.mercadolivre.com.br/caneta-bic-123"}
+            ],
+        )
+    ]
+    return licitacao, extracao, avaliacao, busca
 
 
 def test_gerar_planilha_cria_arquivo(tmp_path):
-    lic, ext, aval = _make_pipeline_result()
+    lic, ext, aval, busca = _make_pipeline_result()
     output_path = gerar_planilha(
-        resultados=[(lic, ext, aval)],
+        resultados=[(lic, ext, aval, busca)],
         output_dir=tmp_path,
         template_path=None,
     )
@@ -70,9 +78,9 @@ def test_gerar_planilha_cria_arquivo(tmp_path):
 
 
 def test_gerar_planilha_cabecalho_na_linha_12(tmp_path):
-    lic, ext, aval = _make_pipeline_result()
+    lic, ext, aval, busca = _make_pipeline_result()
     output_path = gerar_planilha(
-        resultados=[(lic, ext, aval)],
+        resultados=[(lic, ext, aval, busca)],
         output_dir=tmp_path,
         template_path=None,
     )
@@ -84,9 +92,9 @@ def test_gerar_planilha_cabecalho_na_linha_12(tmp_path):
 
 
 def test_gerar_planilha_dados_na_linha_13(tmp_path):
-    lic, ext, aval = _make_pipeline_result()
+    lic, ext, aval, busca = _make_pipeline_result()
     output_path = gerar_planilha(
-        resultados=[(lic, ext, aval)],
+        resultados=[(lic, ext, aval, busca)],
         output_dir=tmp_path,
         template_path=None,
     )
@@ -99,9 +107,9 @@ def test_gerar_planilha_dados_na_linha_13(tmp_path):
 
 
 def test_gerar_planilha_formulas_margem(tmp_path):
-    lic, ext, aval = _make_pipeline_result()
+    lic, ext, aval, busca = _make_pipeline_result()
     output_path = gerar_planilha(
-        resultados=[(lic, ext, aval)],
+        resultados=[(lic, ext, aval, busca)],
         output_dir=tmp_path,
         template_path=None,
     )
@@ -112,9 +120,9 @@ def test_gerar_planilha_formulas_margem(tmp_path):
 
 
 def test_gerar_planilha_preco_internet(tmp_path):
-    lic, ext, aval = _make_pipeline_result()
+    lic, ext, aval, busca = _make_pipeline_result()
     output_path = gerar_planilha(
-        resultados=[(lic, ext, aval)],
+        resultados=[(lic, ext, aval, busca)],
         output_dir=tmp_path,
         template_path=None,
     )
@@ -132,9 +140,9 @@ def test_gerar_planilha_com_template(tmp_path):
     ws.cell(row=3, column=4, value="Quazy")
     wb.save(template_path)
 
-    lic, ext, aval = _make_pipeline_result()
+    lic, ext, aval, busca = _make_pipeline_result()
     output_path = gerar_planilha(
-        resultados=[(lic, ext, aval)],
+        resultados=[(lic, ext, aval, busca)],
         output_dir=tmp_path,
         template_path=template_path,
     )

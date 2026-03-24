@@ -8,7 +8,7 @@ from pathlib import Path
 
 import openpyxl
 
-from licitacao_auto.modelos import Licitacao, ExtracaoLicitacao, AvaliacaoLicitacao
+from licitacao_auto.modelos import Licitacao, ExtracaoLicitacao, AvaliacaoLicitacao, ResultadoBusca
 
 COL = {
     "num": 2, "descricao": 3, "categoria": 4, "tipo": 5, "valor": 6,
@@ -43,7 +43,21 @@ HEADERS = {
     COL["obs"]: "Observações/Comentários",
 }
 
-PipelineResult = tuple[Licitacao, ExtracaoLicitacao, AvaliacaoLicitacao]
+PipelineResult = tuple[Licitacao, ExtracaoLicitacao, AvaliacaoLicitacao, list[ResultadoBusca]]
+
+
+def _extrair_melhor_url(busca_results: list[ResultadoBusca]) -> str:
+    """Extract the best product URL from search results."""
+    for resultado in busca_results:
+        for r in resultado.resultados:
+            url = r.get("url", "")
+            if url:
+                return url
+    return ""
+
+# Columns for Gross Margin 2 (Procurement phase) - clear formulas on new rows
+COL_MARGIN2_RS = 33   # AG: Gross Margin R$ 2
+COL_MARGIN2_PCT = 34  # AH: Gross Margin% 2
 
 
 def gerar_planilha(
@@ -70,7 +84,7 @@ def gerar_planilha(
         resultados, key=lambda r: r[2].margem_total_pct, reverse=True
     )
 
-    for i, (lic, ext, aval) in enumerate(resultados_sorted):
+    for i, (lic, ext, aval, busca_results) in enumerate(resultados_sorted):
         row = DATA_START_ROW + i
 
         ws.cell(row=row, column=COL["num"], value=i + 1)
@@ -88,11 +102,16 @@ def gerar_planilha(
         ws.cell(row=row, column=COL["me_mei"], value="Sim" if lic.preferencial_me_mei else "Não")
         ws.cell(row=row, column=COL["preco_internet"], value=aval.custo_total_estimado)
 
-        if aval.itens:
-            ws.cell(row=row, column=COL["link_produto"], value=aval.itens[0].fonte_preco)
+        # Link do Produto: first URL from search results
+        link_produto = _extrair_melhor_url(busca_results)
+        ws.cell(row=row, column=COL["link_produto"], value=link_produto)
 
         ws.cell(row=row, column=COL["margin_rs"], value=f"=F{row}-P{row}")
         ws.cell(row=row, column=COL["margin_pct"], value=f"=R{row}/F{row}")
+
+        # Clear Gross Margin 2 formulas (Procurement phase - manual)
+        ws.cell(row=row, column=COL_MARGIN2_RS, value=None)
+        ws.cell(row=row, column=COL_MARGIN2_PCT, value=None)
 
         classificacao_label = {"viavel": "VIAVEL", "marginal": "MARGINAL", "inviavel": "INVIAVEL"}
         obs = f"[{classificacao_label.get(aval.classificacao, aval.classificacao)}] {aval.justificativa}"

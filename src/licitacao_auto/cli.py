@@ -112,7 +112,7 @@ async def _pipeline(
                 console.print(f"[red]Erro ao avaliar margem de {lic.numero}: {e}[/red]")
                 continue
 
-            resultados.append((lic, extracao, avaliacao))
+            resultados.append((lic, extracao, avaliacao, busca))
 
         if not resultados:
             console.print("[yellow]Nenhuma licitacao processada com sucesso.[/yellow]")
@@ -125,9 +125,9 @@ async def _pipeline(
             template_path=template,
         )
 
-    viaveis = sum(1 for _, _, a in resultados if a.classificacao == "viavel")
-    marginais = sum(1 for _, _, a in resultados if a.classificacao == "marginal")
-    inviaveis = sum(1 for _, _, a in resultados if a.classificacao == "inviavel")
+    viaveis = sum(1 for _, _, a, _ in resultados if a.classificacao == "viavel")
+    marginais = sum(1 for _, _, a, _ in resultados if a.classificacao == "marginal")
+    inviaveis = sum(1 for _, _, a, _ in resultados if a.classificacao == "inviavel")
 
     console.print(f"\n[bold green]Planilha gerada:[/bold green] {output_path}")
     console.print(f"  Viaveis: {viaveis} | Marginais: {marginais} | Inviaveis: {inviaveis}")
