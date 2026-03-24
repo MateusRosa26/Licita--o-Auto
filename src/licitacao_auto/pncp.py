@@ -17,24 +17,28 @@ BACKOFF_BASE = 2  # seconds
 def _parse_licitacao(raw: dict) -> Licitacao:
     """Parse a single PNCP API result into a Licitacao model."""
     orgao = raw.get("orgaoEntidade", {})
-    dt_str = raw.get("dataEncerramentoProposta", "")
+    unidade = raw.get("unidadeOrgao", {})
+    dt_str = raw.get("dataEncerramentoProposta") or ""
     dt = datetime.fromisoformat(dt_str) if dt_str else datetime.now()
 
     complementar = (raw.get("informacaoComplementar") or "").lower()
     me_mei = any(kw in complementar for kw in ["me/epp", "me/mei", "exclusivo me", "microempresa"])
 
     return Licitacao(
-        numero=raw.get("numeroCompra", ""),
-        orgao=orgao.get("razaoSocial", ""),
-        valor_estimado=raw.get("valorTotalEstimado", 0.0),
+        numero=raw.get("numeroCompra") or "",
+        orgao=orgao.get("razaoSocial") or "",
+        valor_estimado=raw.get("valorTotalEstimado") or 0.0,
         data_pregao=dt,
         hora_pregao=time(dt.hour, dt.minute) if dt_str else None,
-        link=raw.get("linkSistemaOrigem", ""),
-        estado=orgao.get("uf", ""),
-        cidade=orgao.get("municipio", ""),
+        link=raw.get("linkSistemaOrigem") or "",
+        estado=unidade.get("ufSigla") or orgao.get("uf") or "",
+        cidade=unidade.get("municipioNome") or orgao.get("municipio") or "",
         preferencial_me_mei=me_mei,
-        objeto=raw.get("objetoCompra", ""),
+        objeto=raw.get("objetoCompra") or "",
         itens_raw=[],
+        cnpj=orgao.get("cnpj") or "",
+        ano_compra=raw.get("anoCompra") or 0,
+        sequencial_compra=raw.get("sequencialCompra") or 0,
     )
 
 
@@ -50,7 +54,7 @@ async def buscar_licitacoes(
     licitacoes: list[Licitacao] = []
     pagina = 1
 
-    async with httpx.AsyncClient(timeout=30) as client:
+    async with httpx.AsyncClient(timeout=60) as client:
         while True:
             params = {
                 "dataInicial": data_inicial,
@@ -80,14 +84,59 @@ async def _request_with_retry(
     params: dict,
 ) -> httpx.Response:
     """HTTP GET with exponential backoff retry."""
+    last_error = None
     for attempt in range(MAX_RETRIES):
-        response = await client.get(url, params=params)
-        if response.status_code == 200:
-            return response
+        try:
+            response = await client.get(url, params=params)
+            if response.status_code == 200:
+                return response
+            last_error = f"status {response.status_code}"
+        except httpx.TimeoutException:
+            last_error = "timeout"
         if attempt < MAX_RETRIES - 1:
             await asyncio.sleep(BACKOFF_BASE ** (attempt + 1))
 
-    raise Exception(f"PNCP API falhou apos {MAX_RETRIES} tentativas (status {response.status_code})")
+    raise Exception(f"PNCP API falhou apos {MAX_RETRIES} tentativas ({last_error})")
+
+
+PNCP_ITENS_BASE = "https://pncp.gov.br/api/pncp/v1/orgaos"
+
+
+async def buscar_itens_licitacao(
+    licitacao: Licitacao,
+    client: httpx.AsyncClient | None = None,
+) -> list[dict]:
+    """Fetch items for a specific procurement from PNCP."""
+    if not licitacao.cnpj or not licitacao.ano_compra or not licitacao.sequencial_compra:
+        return []
+
+    url = f"{PNCP_ITENS_BASE}/{licitacao.cnpj}/compras/{licitacao.ano_compra}/{licitacao.sequencial_compra}/itens"
+    should_close = client is None
+    if client is None:
+        client = httpx.AsyncClient(timeout=60)
+
+    try:
+        resp = await client.get(url, params={"pagina": 1, "tamanhoPagina": 50})
+        if resp.status_code != 200:
+            return []
+        items = resp.json()
+        if not isinstance(items, list):
+            return []
+        return [
+            {
+                "descricao": it.get("descricao", ""),
+                "quantidade": it.get("quantidade", 0),
+                "valorUnitarioEstimado": it.get("valorUnitarioEstimado", 0),
+                "valorTotal": it.get("valorTotal", 0),
+                "unidadeMedida": it.get("unidadeMedida", ""),
+            }
+            for it in items
+        ]
+    except Exception:
+        return []
+    finally:
+        if should_close:
+            await client.aclose()
 
 
 def filtrar_licitacoes(
