@@ -109,6 +109,27 @@ async def _request_with_retry(
 PNCP_ITENS_BASE = "https://pncp.gov.br/api/pncp/v1/orgaos"
 
 
+PNCP_DETALHE_BASE = "https://pncp.gov.br/api/consulta/v1/orgaos"
+
+
+async def buscar_link_edital(
+    licitacao: Licitacao,
+    client: httpx.AsyncClient,
+) -> str:
+    """Fetch the real edital link from PNCP detail API."""
+    if not licitacao.cnpj or not licitacao.ano_compra or not licitacao.sequencial_compra:
+        return ""
+    url = f"{PNCP_DETALHE_BASE}/{licitacao.cnpj}/compras/{licitacao.ano_compra}/{licitacao.sequencial_compra}"
+    try:
+        resp = await client.get(url)
+        if resp.status_code != 200:
+            return ""
+        data = resp.json()
+        return data.get("linkSistemaOrigem") or ""
+    except Exception:
+        return ""
+
+
 async def buscar_itens_licitacao(
     licitacao: Licitacao,
     client: httpx.AsyncClient | None = None,
