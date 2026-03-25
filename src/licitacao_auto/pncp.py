@@ -43,6 +43,7 @@ def _parse_licitacao(raw: dict) -> Licitacao:
         preferencial_me_mei=me_mei,
         objeto=raw.get("objetoCompra") or "",
         itens_raw=[],
+        numero_controle_pncp=raw.get("numeroControlePNCP") or "",
         cnpj=orgao.get("cnpj") or "",
         ano_compra=raw.get("anoCompra") or 0,
         sequencial_compra=raw.get("sequencialCompra") or 0,

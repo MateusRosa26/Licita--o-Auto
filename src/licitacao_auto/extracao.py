@@ -47,7 +47,13 @@ Receba os dados de uma licitacao e extraia os itens.
 
 Para cada item:
 - Normalize o nome (remova codigos, abreviacoes desnecessarias)
-- Gere um termo de busca otimizado para encontrar o preco de mercado (inclua "preco atacado" ou "preco unitario")
+- Gere um termo de busca otimizado para encontrar o preco em lojas confiaveis brasileiras. O termo deve incluir o nome do produto + "preco" + o nome de uma loja confiavel relevante para o tipo de produto:
+  * Material de escritorio/papelaria: incluir "kalunga" ou "staples"
+  * Eletronicos/informatica: incluir "kabum" ou "amazon"
+  * Material de construcao: incluir "leroy merlin" ou "telhanorte"
+  * Material hospitalar/laboratorio: incluir "cirurgica express" ou "shopfisio"
+  * Alimentos/generos alimenticios: incluir "assai atacadista" ou "atacadao"
+  * Outros produtos: incluir "mercado livre" ou "magazine luiza"
 - Normalize unidades (ex: "Caixa 50un por R$60" deve virar valor unitario R$1,20)
 - Mantenha quantidades e valores estimados
 

@@ -21,6 +21,7 @@ class Licitacao(BaseModel):
     preferencial_me_mei: bool = False
     objeto: str
     itens_raw: list[dict] = []
+    numero_controle_pncp: str = ""
     cnpj: str = ""
     ano_compra: int = 0
     sequencial_compra: int = 0
