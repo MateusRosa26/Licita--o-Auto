@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 
 import openpyxl
+from openpyxl.styles import Alignment
 
 from licitacao_auto.modelos import Licitacao, ExtracaoLicitacao, AvaliacaoLicitacao, ResultadoBusca
 
@@ -109,7 +110,8 @@ def gerar_planilha(
 
         # Phase 1: Triage
         ws.cell(row=row, column=COL["num"], value=i + 1)
-        ws.cell(row=row, column=COL["descricao"], value=_build_descricao(ext))
+        cell_desc = ws.cell(row=row, column=COL["descricao"], value=_build_descricao(ext))
+        cell_desc.alignment = Alignment(wrap_text=True, vertical="top")
         ws.cell(row=row, column=COL["categoria"], value=ext.categoria)
         ws.cell(row=row, column=COL["tipo"], value="Pregao")
         ws.cell(row=row, column=COL["valor"], value=lic.valor_estimado)
@@ -124,7 +126,8 @@ def gerar_planilha(
 
         # Phase 2: Pricing
         ws.cell(row=row, column=COL["preco_internet"], value=aval.custo_total_estimado)
-        ws.cell(row=row, column=COL["link_produto"], value=_build_links_produto(busca_results))
+        cell_links = ws.cell(row=row, column=COL["link_produto"], value=_build_links_produto(busca_results))
+        cell_links.alignment = Alignment(wrap_text=True, vertical="top")
         ws.cell(row=row, column=COL["margin_rs"], value=f"=F{row}-P{row}")
         ws.cell(row=row, column=COL["margin_pct"], value=f"=R{row}/F{row}")
 
@@ -135,15 +138,20 @@ def gerar_planilha(
 
         # Clear ALL phase 4-5 columns (Revisao Admin/Fin, Procurement, Gross Margin 2, etc.)
         for col in COLS_TO_CLEAR:
-            ws.cell(row=row, column=col, value=None)
+            ws.cell(row=row, column=col).value = ""
 
     # Clear any leftover template rows after our data
     next_row = DATA_START_ROW + len(resultados_sorted)
-    for row in range(next_row, next_row + 100):
-        if ws.cell(row=row, column=COL["num"]).value is None and ws.cell(row=row, column=COL["valor"]).value is None:
+    for row in range(next_row, next_row + 200):
+        has_data = False
+        for col in range(1, 44):
+            if ws.cell(row=row, column=col).value is not None:
+                has_data = True
+                break
+        if not has_data:
             break
         for col in range(1, 44):
-            ws.cell(row=row, column=col, value=None)
+            ws.cell(row=row, column=col).value = ""
 
     wb.save(output_path)
     return output_path
