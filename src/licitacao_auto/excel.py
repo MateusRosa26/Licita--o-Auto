@@ -23,41 +23,61 @@ DATA_START_ROW = 13
 
 HEADERS = {
     COL["num"]: "#",
-    COL["descricao"]: "Descrição",
+    COL["descricao"]: "Descricao",
     COL["categoria"]: "Categoria de Produtos",
-    COL["tipo"]: "Tipo de Licitação",
+    COL["tipo"]: "Tipo de Licitacao",
     COL["valor"]: "Valor Indicado",
     COL["data_limite"]: "Data limite",
     COL["hora"]: "Hora",
-    COL["edital"]: "Edital Nº",
-    COL["orgao"]: "Orgão",
+    COL["edital"]: "Edital No",
+    COL["orgao"]: "Orgao",
     COL["estado"]: "Estado",
     COL["cidade"]: "Cidade",
-    COL["link"]: "Link da Licitação",
+    COL["link"]: "Link da Licitacao",
     COL["me_mei"]: "Preferencial ME ou MEI",
-    COL["docs"]: "Documentos da Licitação",
-    COL["preco_internet"]: "Preço total do produto na internet",
+    COL["docs"]: "Documentos da Licitacao",
+    COL["preco_internet"]: "Preco total do produto na internet",
     COL["link_produto"]: "Link do Produto",
     COL["margin_rs"]: "Gross Margin R$",
     COL["margin_pct"]: "Gross Margin%",
-    COL["obs"]: "Observações/Comentários",
+    COL["obs"]: "Observacoes/Comentarios",
 }
+
+# Columns in phases 4-5 that need to be cleared on new rows
+COLS_TO_CLEAR = list(range(21, 43))  # cols U through AQ (all phase 4-5 columns)
 
 PipelineResult = tuple[Licitacao, ExtracaoLicitacao, AvaliacaoLicitacao, list[ResultadoBusca]]
 
 
-def _extrair_melhor_url(busca_results: list[ResultadoBusca]) -> str:
-    """Extract the best product URL from search results."""
-    for resultado in busca_results:
-        for r in resultado.resultados:
-            url = r.get("url", "")
-            if url:
-                return url
-    return ""
+def _build_descricao(ext: ExtracaoLicitacao) -> str:
+    """Build description with summary + numbered item list."""
+    lines = [ext.resumo]
+    if ext.itens:
+        lines.append("")
+        lines.append("ITENS:")
+        for j, it in enumerate(ext.itens, 1):
+            lines.append(
+                f"{j}. {it.item_normalizado} | Qtd: {it.quantidade} | "
+                f"Unit: R${it.valor_unitario_estimado:,.2f} | "
+                f"Total: R${it.valor_total_estimado:,.2f}"
+            )
+    return "\n".join(lines)
 
-# Columns for Gross Margin 2 (Procurement phase) - clear formulas on new rows
-COL_MARGIN2_RS = 33   # AG: Gross Margin R$ 2
-COL_MARGIN2_PCT = 34  # AH: Gross Margin% 2
+
+def _build_links_produto(busca_results: list[ResultadoBusca]) -> str:
+    """Build numbered list of product URLs — one per search term."""
+    lines = []
+    for i, resultado in enumerate(busca_results, 1):
+        url = ""
+        for r in resultado.resultados:
+            if r.get("url"):
+                url = r["url"]
+                break
+        if url:
+            lines.append(f"{i}. {url}")
+        else:
+            lines.append(f"{i}. (sem resultado)")
+    return "\n".join(lines)
 
 
 def gerar_planilha(
@@ -87,10 +107,11 @@ def gerar_planilha(
     for i, (lic, ext, aval, busca_results) in enumerate(resultados_sorted):
         row = DATA_START_ROW + i
 
+        # Phase 1: Triage
         ws.cell(row=row, column=COL["num"], value=i + 1)
-        ws.cell(row=row, column=COL["descricao"], value=ext.resumo)
+        ws.cell(row=row, column=COL["descricao"], value=_build_descricao(ext))
         ws.cell(row=row, column=COL["categoria"], value=ext.categoria)
-        ws.cell(row=row, column=COL["tipo"], value="Pregão")
+        ws.cell(row=row, column=COL["tipo"], value="Pregao")
         ws.cell(row=row, column=COL["valor"], value=lic.valor_estimado)
         ws.cell(row=row, column=COL["data_limite"], value=lic.data_pregao)
         ws.cell(row=row, column=COL["hora"], value=lic.hora_pregao)
@@ -99,23 +120,22 @@ def gerar_planilha(
         ws.cell(row=row, column=COL["estado"], value=lic.estado)
         ws.cell(row=row, column=COL["cidade"], value=lic.cidade)
         ws.cell(row=row, column=COL["link"], value=lic.link)
-        ws.cell(row=row, column=COL["me_mei"], value="Sim" if lic.preferencial_me_mei else "Não")
+        ws.cell(row=row, column=COL["me_mei"], value="Sim" if lic.preferencial_me_mei else "Nao")
+
+        # Phase 2: Pricing
         ws.cell(row=row, column=COL["preco_internet"], value=aval.custo_total_estimado)
-
-        # Link do Produto: first URL from search results
-        link_produto = _extrair_melhor_url(busca_results)
-        ws.cell(row=row, column=COL["link_produto"], value=link_produto)
-
+        ws.cell(row=row, column=COL["link_produto"], value=_build_links_produto(busca_results))
         ws.cell(row=row, column=COL["margin_rs"], value=f"=F{row}-P{row}")
         ws.cell(row=row, column=COL["margin_pct"], value=f"=R{row}/F{row}")
 
-        # Clear Gross Margin 2 formulas (Procurement phase - manual)
-        ws.cell(row=row, column=COL_MARGIN2_RS, value=None)
-        ws.cell(row=row, column=COL_MARGIN2_PCT, value=None)
-
+        # Phase 3: Observations
         classificacao_label = {"viavel": "VIAVEL", "marginal": "MARGINAL", "inviavel": "INVIAVEL"}
         obs = f"[{classificacao_label.get(aval.classificacao, aval.classificacao)}] {aval.justificativa}"
         ws.cell(row=row, column=COL["obs"], value=obs)
+
+        # Clear ALL phase 4-5 columns (Revisao Admin/Fin, Procurement, Gross Margin 2, etc.)
+        for col in COLS_TO_CLEAR:
+            ws.cell(row=row, column=col, value=None)
 
     # Clear any leftover template rows after our data
     next_row = DATA_START_ROW + len(resultados_sorted)

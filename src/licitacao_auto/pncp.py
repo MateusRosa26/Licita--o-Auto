@@ -37,7 +37,7 @@ def _parse_licitacao(raw: dict) -> Licitacao:
         valor_estimado=raw.get("valorTotalEstimado") or 0.0,
         data_pregao=dt,
         hora_pregao=time(dt.hour, dt.minute) if dt_str else None,
-        link=raw.get("linkSistemaOrigem") or _gerar_link_pncp(raw.get("numeroControlePNCP") or ""),
+        link=_gerar_link_pncp(raw.get("numeroControlePNCP") or ""),
         estado=unidade.get("ufSigla") or orgao.get("uf") or "",
         cidade=unidade.get("municipioNome") or orgao.get("municipio") or "",
         preferencial_me_mei=me_mei,
@@ -136,6 +136,7 @@ async def buscar_itens_licitacao(
                 "valorUnitarioEstimado": it.get("valorUnitarioEstimado", 0),
                 "valorTotal": it.get("valorTotal", 0),
                 "unidadeMedida": it.get("unidadeMedida", ""),
+                "materialOuServico": it.get("materialOuServico", ""),
             }
             for it in items
         ]
