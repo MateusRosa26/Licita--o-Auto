@@ -25,6 +25,7 @@ class Licitacao(BaseModel):
     cnpj: str = ""
     ano_compra: int = 0
     sequencial_compra: int = 0
+    link_sistema_origem: str = ""
 
 
 class ItemExtraido(BaseModel):

@@ -58,7 +58,10 @@ async def _pipeline(
     """Full pipeline: collect -> extract -> search -> evaluate -> excel."""
     import os
     from anthropic import AsyncAnthropic
-    from licitacao_auto.pncp import buscar_licitacoes, filtrar_licitacoes
+    from licitacao_auto.pncp import (
+        buscar_licitacoes, filtrar_licitacoes, buscar_itens_licitacao,
+        buscar_link_edital, eh_licitacao_material,
+    )
     from licitacao_auto.extracao import extrair_itens
     from licitacao_auto.pesquisa import buscar_precos_batch
     from licitacao_auto.avaliacao import avaliar_margem
@@ -79,11 +82,31 @@ async def _pipeline(
             dias_min_pregao=dias_min_pregao,
             uf=uf,
         )
-        progress.update(task, description=f"Encontradas {len(licitacoes)} licitacoes apos filtros")
+        progress.update(task, description=f"Encontradas {len(licitacoes)} licitacoes apos filtros basicos")
 
         if not licitacoes:
             console.print("[yellow]Nenhuma licitacao encontrada com os filtros informados.[/yellow]")
             return
+
+        import httpx
+        progress.update(task, description=f"Carregando itens e links de {len(licitacoes)} licitacoes...")
+        async with httpx.AsyncClient(timeout=60) as http_client:
+            for j, lic in enumerate(licitacoes):
+                progress.update(task, description=f"Carregando itens/links {j+1}/{len(licitacoes)}...")
+                lic.itens_raw = await buscar_itens_licitacao(lic, client=http_client)
+                lic.link_sistema_origem = await buscar_link_edital(lic, client=http_client)
+
+        antes = len(licitacoes)
+        licitacoes = [lic for lic in licitacoes if eh_licitacao_material(lic)]
+        descartadas = antes - len(licitacoes)
+        if descartadas:
+            progress.update(task, description=f"Descartadas {descartadas} licitacoes de servico")
+
+        if not licitacoes:
+            console.print("[yellow]Nenhuma licitacao de material encontrada.[/yellow]")
+            return
+
+        progress.update(task, description=f"{len(licitacoes)} licitacoes de material para analisar")
 
         claude_client = AsyncAnthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", ""))
         brave_key = os.environ.get("BRAVE_API_KEY", "")

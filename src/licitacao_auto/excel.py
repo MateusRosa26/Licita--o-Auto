@@ -171,7 +171,7 @@ def gerar_planilha(
         ws.cell(row=row, column=COL["orgao"], value=lic.orgao)
         ws.cell(row=row, column=COL["estado"], value=lic.estado)
         ws.cell(row=row, column=COL["cidade"], value=lic.cidade)
-        ws.cell(row=row, column=COL["link"], value=lic.link)
+        ws.cell(row=row, column=COL["link"], value=lic.link_sistema_origem or lic.link)
         ws.cell(row=row, column=COL["me_mei"], value="Sim" if lic.preferencial_me_mei else "Nao")
 
         # Phase 2: Pricing

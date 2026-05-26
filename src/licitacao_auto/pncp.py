@@ -117,25 +117,33 @@ async def buscar_link_edital(
     licitacao: Licitacao,
     client: httpx.AsyncClient,
 ) -> str:
-    """Fetch the real edital link from PNCP detail API."""
+    """Fetch the real edital link from PNCP detail API with retry."""
     if not licitacao.cnpj or not licitacao.ano_compra or not licitacao.sequencial_compra:
         return ""
     url = f"{PNCP_DETALHE_BASE}/{licitacao.cnpj}/compras/{licitacao.ano_compra}/{licitacao.sequencial_compra}"
-    try:
-        resp = await client.get(url)
-        if resp.status_code != 200:
+    for attempt in range(MAX_RETRIES):
+        try:
+            resp = await client.get(url)
+            if resp.status_code == 200:
+                data = resp.json()
+                return data.get("linkSistemaOrigem") or ""
+            if resp.status_code >= 500 and attempt < MAX_RETRIES - 1:
+                await asyncio.sleep(BACKOFF_BASE ** (attempt + 1))
+                continue
             return ""
-        data = resp.json()
-        return data.get("linkSistemaOrigem") or ""
-    except Exception:
-        return ""
+        except Exception:
+            if attempt < MAX_RETRIES - 1:
+                await asyncio.sleep(BACKOFF_BASE ** (attempt + 1))
+                continue
+            return ""
+    return ""
 
 
 async def buscar_itens_licitacao(
     licitacao: Licitacao,
     client: httpx.AsyncClient | None = None,
 ) -> list[dict]:
-    """Fetch items for a specific procurement from PNCP."""
+    """Fetch items for a specific procurement from PNCP (all pages)."""
     if not licitacao.cnpj or not licitacao.ano_compra or not licitacao.sequencial_compra:
         return []
 
@@ -144,26 +152,31 @@ async def buscar_itens_licitacao(
     if client is None:
         client = httpx.AsyncClient(timeout=60)
 
+    all_items: list[dict] = []
+    pagina = 1
     try:
-        resp = await client.get(url, params={"pagina": 1, "tamanhoPagina": 50})
-        if resp.status_code != 200:
-            return []
-        items = resp.json()
-        if not isinstance(items, list):
-            return []
-        return [
-            {
-                "descricao": it.get("descricao", ""),
-                "quantidade": it.get("quantidade", 0),
-                "valorUnitarioEstimado": it.get("valorUnitarioEstimado", 0),
-                "valorTotal": it.get("valorTotal", 0),
-                "unidadeMedida": it.get("unidadeMedida", ""),
-                "materialOuServico": it.get("materialOuServico", ""),
-            }
-            for it in items
-        ]
+        while True:
+            resp = await client.get(url, params={"pagina": pagina, "tamanhoPagina": 500})
+            if resp.status_code != 200:
+                break
+            page_items = resp.json()
+            if not isinstance(page_items, list) or not page_items:
+                break
+            for it in page_items:
+                all_items.append({
+                    "descricao": it.get("descricao", ""),
+                    "quantidade": it.get("quantidade", 0),
+                    "valorUnitarioEstimado": it.get("valorUnitarioEstimado", 0),
+                    "valorTotal": it.get("valorTotal", 0),
+                    "unidadeMedida": it.get("unidadeMedida", ""),
+                    "materialOuServico": it.get("materialOuServico", ""),
+                })
+            if len(page_items) < 500:
+                break
+            pagina += 1
+        return all_items
     except Exception:
-        return []
+        return all_items
     finally:
         if should_close:
             await client.aclose()
@@ -192,3 +205,14 @@ def filtrar_licitacoes(
         resultado.append(lic)
 
     return resultado
+
+
+def eh_licitacao_material(licitacao: Licitacao) -> bool:
+    """Return True if procurement has at least one material item (not service-only)."""
+    if not licitacao.itens_raw:
+        return True
+    materiais = sum(
+        1 for it in licitacao.itens_raw
+        if it.get("materialOuServico", "").upper() == "M"
+    )
+    return materiais > 0
