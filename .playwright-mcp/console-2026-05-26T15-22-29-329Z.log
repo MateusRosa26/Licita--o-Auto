@@ -1,0 +1,2 @@
+[    2030ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ https://pncp.gov.br/favicon.ico:0
+[    8547ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20260521&dataFinal=20260526&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=3:0

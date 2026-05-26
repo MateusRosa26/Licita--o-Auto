@@ -1,0 +1,91 @@
+[     577ms] [WARNING] Mixed Content: The page at 'https://pncp.gov.br/' was loaded over HTTPS, but requested an insecure element 'http://burp/favicon.ico'. This request was automatically upgraded to HTTPS, For more information see https://blog.chromium.org/2019/10/no-more-mixed-messages-about-https.html @ https://pncp.gov.br/:0
+[     613ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8888/404:0
+[     613ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8888/random_url:0
+[     613ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8888/400_random_url_with_numbers_403:0
+[     614ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8888/200:0
+[     614ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8888/403:0
+[     614ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8888/302:0
+[    4233ms] [WARNING] [Redux-LocalStorage-Simple] Invalid load 'redux_localstorage_simple_blocksClipboard.cut' provided. Check your 'states' in 'load()'. If this is your first time running this app you may see this message. To disable it in future use the 'disableWarnings' flag, see documentation. @ https://www.gov.br/pncp/static/js/client.d54231e4.js:1
+[    4233ms] [WARNING] [Redux-LocalStorage-Simple] Invalid load 'redux_localstorage_simple_blocksClipboard.copy' provided. Check your 'states' in 'load()'. If this is your first time running this app you may see this message. To disable it in future use the 'disableWarnings' flag, see documentation. @ https://www.gov.br/pncp/static/js/client.d54231e4.js:1
+[    4598ms] Error: Minified React error #425; visit https://reactjs.org/docs/error-decoder.html?invariant=425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at Xn (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:2977002)
+    at Ys (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3018617)
+    at _c (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042874)
+    at wc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042755)
+    at bc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042622)
+    at vc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042485)
+    at oc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3037589)
+    at k (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300415)
+    at MessagePort.N (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300949)
+[    4599ms] Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at co (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:2981856)
+    at El (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3055280)
+    at wc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042694)
+    at bc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042622)
+    at vc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042485)
+    at oc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3037589)
+    at k (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300415)
+    at MessagePort.N (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300949)
+[    4599ms] Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at co (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:2981856)
+    at El (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3055280)
+    at wc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042694)
+    at bc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042622)
+    at vc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042485)
+    at oc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3037589)
+    at k (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300415)
+    at MessagePort.N (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300949)
+[    4599ms] Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at co (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:2981856)
+    at El (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3055280)
+    at wc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042694)
+    at bc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042622)
+    at vc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042485)
+    at oc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3037589)
+    at k (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300415)
+    at MessagePort.N (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300949)
+[    4599ms] Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at co (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:2981856)
+    at El (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3055280)
+    at wc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042694)
+    at bc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042622)
+    at vc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042485)
+    at oc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3037589)
+    at k (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300415)
+    at MessagePort.N (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300949)
+[    4600ms] Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at co (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:2981856)
+    at El (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3055280)
+    at wc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042694)
+    at bc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042622)
+    at vc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042485)
+    at oc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3037589)
+    at k (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300415)
+    at MessagePort.N (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300949)
+[    4600ms] Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at co (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:2981856)
+    at El (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3055280)
+    at wc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042694)
+    at bc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042622)
+    at vc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042485)
+    at oc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3037589)
+    at k (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300415)
+    at MessagePort.N (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300949)
+[    4600ms] Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at co (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:2981856)
+    at El (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3055280)
+    at wc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042694)
+    at bc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042622)
+    at vc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042485)
+    at oc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3037589)
+    at k (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300415)
+    at MessagePort.N (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300949)
+[    4601ms] Error: Minified React error #423; visit https://reactjs.org/docs/error-decoder.html?invariant=423 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at El (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3054966)
+    at wc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042694)
+    at bc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042622)
+    at vc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3042485)
+    at ic (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3039265)
+    at oc (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3037816)
+    at k (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300415)
+    at MessagePort.N (https://www.gov.br/pncp/static/js/client.d54231e4.js:2:3300949)

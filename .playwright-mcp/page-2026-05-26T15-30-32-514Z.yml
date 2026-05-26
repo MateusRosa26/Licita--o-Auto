@@ -1,0 +1,425 @@
+- generic [ref=e3]:
+  - banner [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - button "Menu principal" [ref=e10] [cursor=pointer]:
+          - generic [ref=e11]: 
+        - link "Portal Nacional de Contratações Públicas Portal Nacional de Contratações Públicas" [ref=e13] [cursor=pointer]:
+          - /url: https://pncp.gov.br
+          - generic [ref=e14]:
+            - img "Portal Nacional de Contratações Públicas" [ref=e15]
+            - generic [ref=e16]: Portal Nacional de Contratações Públicas
+      - text: 
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - textbox "Texto da pesquisa" [ref=e20]:
+            - /placeholder: Buscar no PNCP
+          - button "Pesquisar" [ref=e21] [cursor=pointer]:
+            - generic [ref=e22]: 
+            - text: 
+        - text:  
+      - button "Entrar" [ref=e25] [cursor=pointer]:
+        - generic [ref=e26]: 
+        - text: Entrar
+  - main [ref=e27]:
+    - generic [ref=e29]:
+      - generic:
+        - generic:
+          - generic: 
+      - generic [ref=e33]:
+        - generic [ref=e36]:
+          - link "" [ref=e37] [cursor=pointer]:
+            - /url: https://pncp.gov.br
+            - generic [ref=e38]: 
+          - generic [ref=e39]:
+            - generic [ref=e40]: 
+            - link "Editais" [ref=e41] [cursor=pointer]:
+              - /url: /app/editais
+        - heading "Contratações" [level=1] [ref=e42]
+        - generic [ref=e44]:
+          - navigation [ref=e45]:
+            - list [ref=e46]:
+              - listitem [ref=e47]:
+                - button "Editais e Avisos de Contratações" [ref=e48] [cursor=pointer]
+              - listitem [ref=e49]:
+                - button "Atas de Registro de Preços" [ref=e50] [cursor=pointer]
+              - listitem [ref=e51]:
+                - button "Contratos" [ref=e52] [cursor=pointer]
+          - generic [ref=e55]:
+            - text: Consulte os diversos
+            - generic [ref=e56] [cursor=pointer]: instrumentos convocatórios
+            - text: para compra de produtos, serviços e outros interesses da administração pública.
+          - generic [ref=e59]:
+            - generic [ref=e60]:
+              - generic [ref=e62]:
+                - generic [ref=e63]: Palavra-chave
+                - textbox "Palavra-chave" [ref=e64]:
+                  - /placeholder: Digite um termo para pesquisar
+              - generic [ref=e65]:
+                - paragraph [ref=e66]: Status
+                - generic [ref=e67]:
+                  - generic [ref=e69]:
+                    - radio "A Receber/Recebendo Proposta" [checked] [ref=e70]
+                    - generic [ref=e71] [cursor=pointer]: A Receber/Recebendo Proposta
+                  - generic [ref=e73]:
+                    - radio "Em Julgamento/Propostas Encerradas" [ref=e74]
+                    - generic [ref=e75] [cursor=pointer]: Em Julgamento/Propostas Encerradas
+                  - generic [ref=e77]:
+                    - radio "Encerradas" [ref=e78]
+                    - generic [ref=e79] [cursor=pointer]: Encerradas
+                  - generic [ref=e81]:
+                    - radio "Todos" [ref=e82]
+                    - generic [ref=e83] [cursor=pointer]: Todos
+            - generic [ref=e85]:
+              - button "Limpar" [ref=e87] [cursor=pointer]:
+                - generic [ref=e88]: Limpar
+              - button "Buscar" [ref=e90] [cursor=pointer]:
+                - generic [ref=e91]: 
+                - generic [ref=e92]: Pesquisar
+          - generic [ref=e94]:
+            - generic [ref=e96]:
+              - heading "Editais e Avisos de Contratações A Receber/Recebendo Propostas" [level=3] [ref=e97]
+              - generic [ref=e98]:
+                - generic [ref=e99]: "Exibindo:"
+                - text: 10 de 9990
+            - generic [ref=e101]:
+              - generic [ref=e102]:
+                - generic [ref=e103]: "Ordenar por:"
+                - generic [ref=e107]:
+                  - generic [ref=e108]: Mais recente
+                  - combobox [ref=e109]:
+                    - textbox [ref=e110]
+              - generic [ref=e114]:
+                - 'link "Aviso de Contratação Direta nº 249/2026 Id contratação PNCP: 63025530000104-1-001800/2026 Modalidade da Contratação: Dispensa Última Atualização: 26/05/2026 Órgão: UNIVERSIDADE DE SAO PAULO Local: São Paulo/SP Objeto: Aquisição de Equipamentos e Artigos de uso Médico: Estadiômetros (Infantômetros) horizontais portáteis, para utilização em disciplinas com aulas práticas de Avaliação Antropométrica, ministradas nos Cursos de Graduação e de Pós-graduação da FSP" [ref=e116] [cursor=pointer]':
+                  - /url: /editais/63025530000104/2026/1800
+                  - generic [ref=e117]:
+                    - generic [ref=e121]:
+                      - strong [ref=e123]: Aviso de Contratação Direta nº 249/2026
+                      - generic [ref=e125]:
+                        - strong [ref=e126]: "Id contratação PNCP:"
+                        - text: 63025530000104-1-001800/2026
+                      - generic [ref=e127]:
+                        - generic [ref=e128]:
+                          - strong [ref=e129]: "Modalidade da Contratação:"
+                          - text: Dispensa
+                        - generic [ref=e130]:
+                          - strong [ref=e131]: "Última Atualização:"
+                          - text: 26/05/2026
+                      - generic [ref=e132]:
+                        - generic [ref=e134]:
+                          - strong [ref=e135]: "Órgão:"
+                          - text: UNIVERSIDADE DE SAO PAULO
+                        - generic [ref=e137]:
+                          - strong [ref=e138]: "Local:"
+                          - text: São Paulo/SP
+                      - generic [ref=e139]:
+                        - strong [ref=e140]: "Objeto:"
+                        - text: "Aquisição de Equipamentos e Artigos de uso Médico: Estadiômetros (Infantômetros) horizontais portáteis, para utilização em disciplinas com aulas práticas de Avaliação Antropométrica, ministradas nos Cursos de Graduação e de Pós-graduação da FSP"
+                    - generic [ref=e142]: 
+                - 'link "Edital nº 90169/2026 Id contratação PNCP: 46374500000194-1-004066/2026 Modalidade da Contratação: Pregão - Eletrônico Última Atualização: 26/05/2026 Órgão: SECRETARIA DE ESTADO DA SAUDE Local: São Paulo/SP Objeto: Aquisição de Medicamentos Venlafaxina 37,5mg - PE" [ref=e145] [cursor=pointer]':
+                  - /url: /editais/46374500000194/2026/4066
+                  - generic [ref=e146]:
+                    - generic [ref=e150]:
+                      - strong [ref=e152]: Edital nº 90169/2026
+                      - generic [ref=e154]:
+                        - strong [ref=e155]: "Id contratação PNCP:"
+                        - text: 46374500000194-1-004066/2026
+                      - generic [ref=e156]:
+                        - generic [ref=e157]:
+                          - strong [ref=e158]: "Modalidade da Contratação:"
+                          - text: Pregão - Eletrônico
+                        - generic [ref=e159]:
+                          - strong [ref=e160]: "Última Atualização:"
+                          - text: 26/05/2026
+                      - generic [ref=e161]:
+                        - generic [ref=e163]:
+                          - strong [ref=e164]: "Órgão:"
+                          - text: SECRETARIA DE ESTADO DA SAUDE
+                        - generic [ref=e166]:
+                          - strong [ref=e167]: "Local:"
+                          - text: São Paulo/SP
+                      - generic [ref=e168]:
+                        - strong [ref=e169]: "Objeto:"
+                        - text: Aquisição de Medicamentos Venlafaxina 37,5mg - PE
+                    - generic [ref=e171]: 
+                - 'link "Aviso de Contratação Direta nº 84/2026 Id contratação PNCP: 66495110000180-1-000019/2026 Modalidade da Contratação: Dispensa Última Atualização: 26/05/2026 Órgão: FACULDADE DE MEDICINA DE MARILIA Local: Marília/SP Objeto: Contratação de material de limpeza" [ref=e174] [cursor=pointer]':
+                  - /url: /editais/66495110000180/2026/19
+                  - generic [ref=e175]:
+                    - generic [ref=e179]:
+                      - strong [ref=e181]: Aviso de Contratação Direta nº 84/2026
+                      - generic [ref=e183]:
+                        - strong [ref=e184]: "Id contratação PNCP:"
+                        - text: 66495110000180-1-000019/2026
+                      - generic [ref=e185]:
+                        - generic [ref=e186]:
+                          - strong [ref=e187]: "Modalidade da Contratação:"
+                          - text: Dispensa
+                        - generic [ref=e188]:
+                          - strong [ref=e189]: "Última Atualização:"
+                          - text: 26/05/2026
+                      - generic [ref=e190]:
+                        - generic [ref=e192]:
+                          - strong [ref=e193]: "Órgão:"
+                          - text: FACULDADE DE MEDICINA DE MARILIA
+                        - generic [ref=e195]:
+                          - strong [ref=e196]: "Local:"
+                          - text: Marília/SP
+                      - generic [ref=e197]:
+                        - strong [ref=e198]: "Objeto:"
+                        - text: Contratação de material de limpeza
+                    - generic [ref=e200]: 
+                - 'link "Aviso de Contratação Direta nº 44/2026 Id contratação PNCP: 15126437000305-1-001888/2026 Modalidade da Contratação: Dispensa Última Atualização: 26/05/2026 Órgão: EMPRESA BRASILEIRA DE SERVICOS HOSPITALARES - EBSERH Local: Uberaba/MG Objeto: Aquisição de Kit de Reagentes para a Determinação Quantitativa de Cloro para o Hospital de Clínicas da Universidade Federal do Triângulo Mineiro da Rede Ebserh." [ref=e203] [cursor=pointer]':
+                  - /url: /editais/15126437000305/2026/1888
+                  - generic [ref=e204]:
+                    - generic [ref=e208]:
+                      - strong [ref=e210]: Aviso de Contratação Direta nº 44/2026
+                      - generic [ref=e212]:
+                        - strong [ref=e213]: "Id contratação PNCP:"
+                        - text: 15126437000305-1-001888/2026
+                      - generic [ref=e214]:
+                        - generic [ref=e215]:
+                          - strong [ref=e216]: "Modalidade da Contratação:"
+                          - text: Dispensa
+                        - generic [ref=e217]:
+                          - strong [ref=e218]: "Última Atualização:"
+                          - text: 26/05/2026
+                      - generic [ref=e219]:
+                        - generic [ref=e221]:
+                          - strong [ref=e222]: "Órgão:"
+                          - text: EMPRESA BRASILEIRA DE SERVICOS HOSPITALARES - EBSERH
+                        - generic [ref=e224]:
+                          - strong [ref=e225]: "Local:"
+                          - text: Uberaba/MG
+                      - generic [ref=e226]:
+                        - strong [ref=e227]: "Objeto:"
+                        - text: Aquisição de Kit de Reagentes para a Determinação Quantitativa de Cloro para o Hospital de Clínicas da Universidade Federal do Triângulo Mineiro da Rede Ebserh.
+                    - generic [ref=e229]: 
+                - 'link "Edital nº 35/2026 Id contratação PNCP: 01613031000180-1-000032/2026 Modalidade da Contratação: Concorrência - Presencial Última Atualização: 26/05/2026 Órgão: MUNICIPIO DE RORAINOPOLIS Local: Rorainópolis/RR Objeto: Contratação de empresa especializada para elaboração de projeto executivo de pavimentação de vias rurais no município de Rorainópolis (RR), através do convênio nº 982252/2025/MIRD/PMR. Para aquisição do presente Edital ,seus ANEXOS e PEÇAS TÉCNICAS, os interessados deverão solicitar via e-mail: cplrorainopolis@gmail.com; Ou poderão retira-lo na internet através do link https://rorainopolis.rr.gov.br/transparencia/contratos-e-licitacoes" [ref=e232] [cursor=pointer]':
+                  - /url: /editais/01613031000180/2026/32
+                  - generic [ref=e233]:
+                    - generic [ref=e237]:
+                      - strong [ref=e239]: Edital nº 35/2026
+                      - generic [ref=e241]:
+                        - strong [ref=e242]: "Id contratação PNCP:"
+                        - text: 01613031000180-1-000032/2026
+                      - generic [ref=e243]:
+                        - generic [ref=e244]:
+                          - strong [ref=e245]: "Modalidade da Contratação:"
+                          - text: Concorrência - Presencial
+                        - generic [ref=e246]:
+                          - strong [ref=e247]: "Última Atualização:"
+                          - text: 26/05/2026
+                      - generic [ref=e248]:
+                        - generic [ref=e250]:
+                          - strong [ref=e251]: "Órgão:"
+                          - text: MUNICIPIO DE RORAINOPOLIS
+                        - generic [ref=e253]:
+                          - strong [ref=e254]: "Local:"
+                          - text: Rorainópolis/RR
+                      - generic [ref=e255]:
+                        - strong [ref=e256]: "Objeto:"
+                        - text: "Contratação de empresa especializada para elaboração de projeto executivo de pavimentação de vias rurais no município de Rorainópolis (RR), através do convênio nº 982252/2025/MIRD/PMR. Para aquisição do presente Edital ,seus ANEXOS e PEÇAS TÉCNICAS, os interessados deverão solicitar via e-mail: cplrorainopolis@gmail.com; Ou poderão retira-lo na internet através do link https://rorainopolis.rr.gov.br/transparencia/contratos-e-licitacoes"
+                    - generic [ref=e258]: 
+                - 'link "Aviso de Contratação Direta nº 23/2026 Id contratação PNCP: 08241754011937-1-000005/2026 Modalidade da Contratação: Dispensa Última Atualização: 26/05/2026 Órgão: RIO GRANDE DO NORTE SECRETARIA DA SAUDE PUBLICA Local: Parnamirim/RN Objeto: Indicador Biológico, tipo: terceira geração, apresentação: autocontido, ampola com meio de cultura. espécie: bacillus stearothermophillus, características adicionais: resposta em até uma hora, aplicação: para esterilização a vapor, componentes adicionais com indicador químico e controle de processo, adicionais: controle para testes. a apresentação do produto deverá obedecer a legislação vigente, contendo dados de identificação e procedência, validade, lote..." [ref=e261] [cursor=pointer]':
+                  - /url: /editais/08241754011937/2026/5
+                  - generic [ref=e262]:
+                    - generic [ref=e266]:
+                      - strong [ref=e268]: Aviso de Contratação Direta nº 23/2026
+                      - generic [ref=e270]:
+                        - strong [ref=e271]: "Id contratação PNCP:"
+                        - text: 08241754011937-1-000005/2026
+                      - generic [ref=e272]:
+                        - generic [ref=e273]:
+                          - strong [ref=e274]: "Modalidade da Contratação:"
+                          - text: Dispensa
+                        - generic [ref=e275]:
+                          - strong [ref=e276]: "Última Atualização:"
+                          - text: 26/05/2026
+                      - generic [ref=e277]:
+                        - generic [ref=e279]:
+                          - strong [ref=e280]: "Órgão:"
+                          - text: RIO GRANDE DO NORTE SECRETARIA DA SAUDE PUBLICA
+                        - generic [ref=e282]:
+                          - strong [ref=e283]: "Local:"
+                          - text: Parnamirim/RN
+                      - generic [ref=e284]:
+                        - strong [ref=e285]: "Objeto:"
+                        - text: "Indicador Biológico, tipo: terceira geração, apresentação: autocontido, ampola com meio de cultura. espécie: bacillus stearothermophillus, características adicionais: resposta em até uma hora, aplicação: para esterilização a vapor, componentes adicionais com indicador químico e controle de processo, adicionais: controle para testes. a apresentação do produto deverá obedecer a legislação vigente, contendo dados de identificação e procedência, validade, lote..."
+                    - generic [ref=e287]: 
+                - 'link "Aviso de Contratação Direta nº 36/2026 Id contratação PNCP: 60850575000125-1-000035/2026 Modalidade da Contratação: Dispensa Última Atualização: 26/05/2026 Órgão: PMSP - COMPANHIA METROPOLITANA DE HABITAÇÃO Local: São Paulo/SP Objeto: AQUISIÇÃO DE KIT AERONAVE REMOTAMENTE PILOTADA (RPA) – DRONE PROFISSIONAL MULTIROTOR PARA MAPEAMENTO, MONITORAMENTO AMBIENTAL E AGRICULTURA DE PRECISÃO PARA A COHAB-SP, NOS TERMOS DAS ESPECIFICAÇÕES QUE INTEGRAM O PRESENTE TERMO DE REFERÊNCIA." [ref=e290] [cursor=pointer]':
+                  - /url: /editais/60850575000125/2026/35
+                  - generic [ref=e291]:
+                    - generic [ref=e295]:
+                      - strong [ref=e297]: Aviso de Contratação Direta nº 36/2026
+                      - generic [ref=e299]:
+                        - strong [ref=e300]: "Id contratação PNCP:"
+                        - text: 60850575000125-1-000035/2026
+                      - generic [ref=e301]:
+                        - generic [ref=e302]:
+                          - strong [ref=e303]: "Modalidade da Contratação:"
+                          - text: Dispensa
+                        - generic [ref=e304]:
+                          - strong [ref=e305]: "Última Atualização:"
+                          - text: 26/05/2026
+                      - generic [ref=e306]:
+                        - generic [ref=e308]:
+                          - strong [ref=e309]: "Órgão:"
+                          - text: PMSP - COMPANHIA METROPOLITANA DE HABITAÇÃO
+                        - generic [ref=e311]:
+                          - strong [ref=e312]: "Local:"
+                          - text: São Paulo/SP
+                      - generic [ref=e313]:
+                        - strong [ref=e314]: "Objeto:"
+                        - text: AQUISIÇÃO DE KIT AERONAVE REMOTAMENTE PILOTADA (RPA) – DRONE PROFISSIONAL MULTIROTOR PARA MAPEAMENTO, MONITORAMENTO AMBIENTAL E AGRICULTURA DE PRECISÃO PARA A COHAB-SP, NOS TERMOS DAS ESPECIFICAÇÕES QUE INTEGRAM O PRESENTE TERMO DE REFERÊNCIA.
+                    - generic [ref=e316]: 
+                - 'link "Aviso de Contratação Direta nº 154/2026 Id contratação PNCP: 00394502000144-1-005116/2026 Modalidade da Contratação: Dispensa Última Atualização: 26/05/2026 Órgão: COMANDO DA MARINHA Local: Rio de Janeiro/RJ Objeto: Contratação de empresa especializada para prestação de serviços continuados de manutenção preventiva e corretiva, incluindo atendimento emergencial, fornecimento de peças e componentes, ferramentas e equipamentos necessários à prestação dos serviços em 1 (um) elevador de 2 (duas) paradas instalado nas dependências do Centro Tecnológico da Marinha no Rio de Janeiro (CTMRJ), conforme condições, quantidades e exigências estabelecidas neste instrumento. de manutenção preventiva e corretiva, incluind ..." [ref=e319] [cursor=pointer]':
+                  - /url: /editais/00394502000144/2026/5116
+                  - generic [ref=e320]:
+                    - generic [ref=e324]:
+                      - strong [ref=e326]: Aviso de Contratação Direta nº 154/2026
+                      - generic [ref=e328]:
+                        - strong [ref=e329]: "Id contratação PNCP:"
+                        - text: 00394502000144-1-005116/2026
+                      - generic [ref=e330]:
+                        - generic [ref=e331]:
+                          - strong [ref=e332]: "Modalidade da Contratação:"
+                          - text: Dispensa
+                        - generic [ref=e333]:
+                          - strong [ref=e334]: "Última Atualização:"
+                          - text: 26/05/2026
+                      - generic [ref=e335]:
+                        - generic [ref=e337]:
+                          - strong [ref=e338]: "Órgão:"
+                          - text: COMANDO DA MARINHA
+                        - generic [ref=e340]:
+                          - strong [ref=e341]: "Local:"
+                          - text: Rio de Janeiro/RJ
+                      - generic [ref=e342]:
+                        - strong [ref=e343]: "Objeto:"
+                        - text: Contratação de empresa especializada para prestação de serviços continuados de manutenção preventiva e corretiva, incluindo atendimento emergencial, fornecimento de peças e componentes, ferramentas e equipamentos necessários à prestação dos serviços em 1 (um) elevador de 2 (duas) paradas instalado nas dependências do Centro Tecnológico da Marinha no Rio de Janeiro (CTMRJ), conforme condições, quantidades e exigências estabelecidas neste instrumento. de manutenção preventiva e corretiva, incluind ...
+                    - generic [ref=e345]: 
+                - 'link "Aviso de Contratação Direta nº 5/2026 Id contratação PNCP: 46377800000127-1-002094/2026 Modalidade da Contratação: Dispensa Última Atualização: 26/05/2026 Órgão: SAO PAULO SECRETARIA DA SEGURANCA PUBLICA Local: Guarulhos/SP Objeto: Aquisição de materiais de salvamento para atividades de bombeiro (Natureza de consumo)" [ref=e348] [cursor=pointer]':
+                  - /url: /editais/46377800000127/2026/2094
+                  - generic [ref=e349]:
+                    - generic [ref=e353]:
+                      - strong [ref=e355]: Aviso de Contratação Direta nº 5/2026
+                      - generic [ref=e357]:
+                        - strong [ref=e358]: "Id contratação PNCP:"
+                        - text: 46377800000127-1-002094/2026
+                      - generic [ref=e359]:
+                        - generic [ref=e360]:
+                          - strong [ref=e361]: "Modalidade da Contratação:"
+                          - text: Dispensa
+                        - generic [ref=e362]:
+                          - strong [ref=e363]: "Última Atualização:"
+                          - text: 26/05/2026
+                      - generic [ref=e364]:
+                        - generic [ref=e366]:
+                          - strong [ref=e367]: "Órgão:"
+                          - text: SAO PAULO SECRETARIA DA SEGURANCA PUBLICA
+                        - generic [ref=e369]:
+                          - strong [ref=e370]: "Local:"
+                          - text: Guarulhos/SP
+                      - generic [ref=e371]:
+                        - strong [ref=e372]: "Objeto:"
+                        - text: Aquisição de materiais de salvamento para atividades de bombeiro (Natureza de consumo)
+                    - generic [ref=e374]: 
+                - 'link "Aviso de Contratação Direta nº 41/2026 Id contratação PNCP: 00508903000188-1-000971/2026 Modalidade da Contratação: Dispensa Última Atualização: 26/05/2026 Órgão: JUSTICA FEDERAL DE PRIMEIRA INSTANCIA Local: Salvador/BA Objeto: Aquisição de materiais e ferramentas/equipamentos para utilização na confecção e conserto de mobiliário nos termos da tabela abaixo, conforme condições e exigências estabelecidas neste instrumento." [ref=e377] [cursor=pointer]':
+                  - /url: /editais/00508903000188/2026/971
+                  - generic [ref=e378]:
+                    - generic [ref=e382]:
+                      - strong [ref=e384]: Aviso de Contratação Direta nº 41/2026
+                      - generic [ref=e386]:
+                        - strong [ref=e387]: "Id contratação PNCP:"
+                        - text: 00508903000188-1-000971/2026
+                      - generic [ref=e388]:
+                        - generic [ref=e389]:
+                          - strong [ref=e390]: "Modalidade da Contratação:"
+                          - text: Dispensa
+                        - generic [ref=e391]:
+                          - strong [ref=e392]: "Última Atualização:"
+                          - text: 26/05/2026
+                      - generic [ref=e393]:
+                        - generic [ref=e395]:
+                          - strong [ref=e396]: "Órgão:"
+                          - text: JUSTICA FEDERAL DE PRIMEIRA INSTANCIA
+                        - generic [ref=e398]:
+                          - strong [ref=e399]: "Local:"
+                          - text: Salvador/BA
+                      - generic [ref=e400]:
+                        - strong [ref=e401]: "Objeto:"
+                        - text: Aquisição de materiais e ferramentas/equipamentos para utilização na confecção e conserto de mobiliário nos termos da tabela abaixo, conforme condições e exigências estabelecidas neste instrumento.
+                    - generic [ref=e403]: 
+          - generic:          
+          - generic:          
+          - navigation "Paginação" [ref=e408]:
+            - generic [ref=e410]: 1–10 de 9990 itens
+            - list [ref=e411]:
+              - listitem [ref=e412]:
+                - button "Página anterior" [disabled] [ref=e413]:
+                  - generic: 
+              - listitem [ref=e414]:
+                - button "1" [ref=e415] [cursor=pointer]
+              - listitem [ref=e416]:
+                - button "2" [ref=e417] [cursor=pointer]
+              - listitem [ref=e418]:
+                - button "3" [ref=e419] [cursor=pointer]
+              - listitem [ref=e420]:
+                - button "4" [ref=e421] [cursor=pointer]
+              - listitem [ref=e422]:
+                - button "5" [ref=e423] [cursor=pointer]
+              - listitem [ref=e424]:
+                - button "6" [ref=e425] [cursor=pointer]
+              - listitem [ref=e426]:
+                - button "7" [ref=e427] [cursor=pointer]
+              - listitem [ref=e428]:
+                - button "Páginas posteriores" [ref=e429] [cursor=pointer]:
+                  - generic [ref=e430]: 
+              - listitem [ref=e431]:
+                - button "999" [ref=e432] [cursor=pointer]
+              - listitem [ref=e433]:
+                - button "Página seguinte" [ref=e434] [cursor=pointer]:
+                  - generic [ref=e435]: 
+              - listitem [ref=e436]:
+                - generic [ref=e440]:
+                  - generic [ref=e441]: "10"
+                  - combobox [ref=e442]:
+                    - textbox
+        - button "Ir para o topo" [ref=e445] [cursor=pointer]:
+          - generic [ref=e446]: 
+  - contentinfo [ref=e448]:
+    - generic [ref=e449]:
+      - generic [ref=e450]:
+        - img "Portal Nacional de Contratações Públicas" [ref=e452]
+        - generic [ref=e453]:
+          - paragraph [ref=e454]: Criado pela Lei nº 14.133/21, o Portal Nacional de Contratações Públicas (PNCP) é o sítio eletrônico oficial destinado à divulgação centralizada e obrigatória dos atos exigidos em sede de licitações e contratos administrativos abarcados pelo novel diploma.
+          - paragraph [ref=e455]: É gerido pelo Comitê Gestor da Rede Nacional de Contratações Públicas, um colegiado deliberativo com suas atribuições estabelecidas no Decreto nº 10.764, de 9 de agosto de 2021.
+          - paragraph [ref=e456]: O desenvolvimento dessa versão do Portal é um esforço conjunto de construção de uma concepção direta legal, homologado pelos indicados a compor o aludido comitê.
+          - paragraph [ref=e457]: A adequação, fidedignidade e corretude das informações e dos arquivos relativos às contratações disponibilizadas no PNCP por força da Lei nº 14.133/2021 são de estrita responsabilidade dos órgãos e entidades contratantes.
+        - generic [ref=e458]:
+          - generic [ref=e459]:
+            - generic [ref=e461]: 
+            - link "https://portaldeservicos.gestao.gov.br" [ref=e462] [cursor=pointer]:
+              - /url: https://portaldeservicos.gestao.gov.br
+          - generic [ref=e463]:
+            - generic [ref=e465]: 
+            - link "0800 978 9001" [ref=e466] [cursor=pointer]:
+              - /url: tel:08009789001
+      - strong [ref=e469]: AGRADECIMENTO AOS PARCEIROS
+      - generic [ref=e470]:
+        - link "Banco Interamericano Desenvolvimento - BID" [ref=e472] [cursor=pointer]:
+          - /url: https://www.iadb.org/pt
+          - img "Banco Interamericano Desenvolvimento - BID" [ref=e473]
+        - link "Escola Nacional de Administração Pública - Enap" [ref=e475] [cursor=pointer]:
+          - /url: https://www.enap.gov.br/pt/
+          - img "Escola Nacional de Administração Pública - Enap" [ref=e476]
+        - link "Serviço Federal de Processamento de Dados - SERPRO" [ref=e478] [cursor=pointer]:
+          - /url: https://www.serpro.gov.br/
+          - img "Serviço Federal de Processamento de Dados - SERPRO" [ref=e479]
+        - link "Serviço Brasileiro de Apoio às Micro e Pequenas Empresas - Sebrae" [ref=e481] [cursor=pointer]:
+          - /url: https://www.sebrae.com.br/
+          - img "Serviço Brasileiro de Apoio às Micro e Pequenas Empresas - Sebrae" [ref=e482]
+    - separator [ref=e483]
+    - generic [ref=e486]:
+      - text: Texto destinado a exibição de informações relacionadas à
+      - strong [ref=e487]: licença de uso.
