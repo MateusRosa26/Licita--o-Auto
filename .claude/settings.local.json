@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \":*)",
+      "Bash(pip install:*)",
+      "Bash(python3 -m venv /tmp/xlenv)",
+      "Bash(/tmp/xlenv/bin/pip install:*)",
+      "Bash(/tmp/xlenv/bin/python3 -c \":*)",
+      "WebFetch(domain:pncp.gov.br)",
+      "WebFetch(domain:treina.pncp.gov.br)",
+      "WebSearch",
+      "WebFetch(domain:www.gov.br)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(git -C \"/mnt/c/Users/mateu/OneDrive/Desktop/Licitação Auto\" log --oneline -5)",
+      "Bash(python3 -m venv .venv)",
+      "Bash(.venv/bin/pip install:*)",
+      "Bash(.venv/bin/python -c \"import licitacao_auto; print\\(''Package import OK:'', licitacao_auto.__doc__\\)\")",
+      "Bash(.venv/bin/pytest tests/test_modelos.py -v)",
+      "Bash(.venv/bin/pip show:*)",
+      "Bash(.venv/bin/pytest tests/test_pncp.py -v)",
+      "Bash(.venv/bin/python -c \"import respx; help\\(respx.MockRouter.side_effect.fget\\)\")",
+      "Bash(.venv/bin/python -c \"import respx; r = respx.Route; print\\([m for m in dir\\(r\\) if not m.startswith\\(''__''\\)]\\)\")",
+      "Bash(.venv/bin/pytest tests/test_extracao.py -v)",
+      "Bash(.venv/bin/pytest tests/test_pesquisa.py -v)",
+      "Bash(.venv/bin/pytest tests/test_avaliacao.py -v)",
+      "Bash(.venv/bin/pytest tests/test_excel.py -v)",
+      "Bash(.venv/bin/pytest tests/test_cli.py -v)",
+      "Bash(.venv/bin/python -c \"import typer; print\\(typer.__version__\\)\")",
+      "Bash(.venv/bin/python -c \":*)",
+      "Bash(.venv/bin/pytest tests/ -v --ignore=tests/test_integration.py)",
+      "Bash(source .venv/bin/activate)",
+      "Bash(set -a)",
+      "Bash(source .env)",
+      "Bash(set +a)",
+      "Bash(.venv/bin/pytest tests/test_integration.py -v --timeout=120)",
+      "Bash(curl:*)",
+      "Bash(python3 -m json.tool)",
+      "Bash(ls:*)"
+    ]
+  }
+}
