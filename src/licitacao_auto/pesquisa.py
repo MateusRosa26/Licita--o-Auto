@@ -44,10 +44,18 @@ async def buscar_preco(
     if cached:
         return cached
 
+    query = f"{termo} site:com.br"
+
     async with httpx.AsyncClient(timeout=15) as client:
         response = await client.get(
             BRAVE_URL,
-            params={"q": termo, "count": 5},
+            params={
+                "q": query,
+                "count": 10,
+                "country": "BR",
+                "search_lang": "pt-br",
+                "extra_snippets": True,
+            },
             headers={"X-Subscription-Token": api_key, "Accept": "application/json"},
         )
         response.raise_for_status()
@@ -55,17 +63,18 @@ async def buscar_preco(
     data = response.json()
     raw_results = data.get("web", {}).get("results", [])
 
-    resultado = ResultadoBusca(
-        termo=termo,
-        resultados=[
-            {
-                "titulo": r.get("title", ""),
-                "snippet": r.get("description", ""),
-                "url": r.get("url", ""),
-            }
-            for r in raw_results
-        ],
-    )
+    parsed = []
+    for r in raw_results:
+        snippets = [r.get("description", "")]
+        for extra in r.get("extra_snippets", []):
+            snippets.append(extra)
+        parsed.append({
+            "titulo": r.get("title", ""),
+            "snippet": " | ".join(s for s in snippets if s),
+            "url": r.get("url", ""),
+        })
+
+    resultado = ResultadoBusca(termo=termo, resultados=parsed)
 
     _save_cache(resultado, cache_dir)
     return resultado

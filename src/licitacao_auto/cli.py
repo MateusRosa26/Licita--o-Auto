@@ -21,10 +21,13 @@ def buscar(
     valor_min: float = typer.Option(10_000, help="Valor minimo do edital (R$)"),
     valor_max: float = typer.Option(40_000, help="Valor maximo do edital (R$)"),
     itens_min: int = typer.Option(1, help="Quantidade minima de itens"),
+    itens_max: int = typer.Option(0, help="Quantidade maxima de itens (0 = sem limite)"),
+    max_licitacoes: int = typer.Option(0, help="Maximo de licitacoes a processar (0 = sem limite)"),
     dias_min_pregao: int = typer.Option(10, help="Minimo de dias ate o pregao"),
     dias_busca: int = typer.Option(2, help="Dias pra tras para buscar"),
     uf: str | None = typer.Option(None, help="Filtrar por estado (sigla UF)"),
-    max_buscas: int = typer.Option(200, help="Maximo de buscas de preco por execucao"),
+    excluir_srp: bool = typer.Option(True, help="Excluir licitacoes de registro de preco (SRP)"),
+    max_buscas: int = typer.Option(200, help="Maximo global de buscas de preco por execucao"),
     output_dir: Path = typer.Option(Path("output"), help="Diretorio de saida"),
     template: Path | None = typer.Option(None, help="Caminho do template Excel JVB"),
 ) -> None:
@@ -34,9 +37,12 @@ def buscar(
             valor_min=valor_min,
             valor_max=valor_max,
             itens_min=itens_min,
+            itens_max=itens_max,
+            max_licitacoes=max_licitacoes,
             dias_min_pregao=dias_min_pregao,
             dias_busca=dias_busca,
             uf=uf,
+            excluir_srp=excluir_srp,
             max_buscas=max_buscas,
             output_dir=output_dir,
             template=template,
@@ -48,23 +54,26 @@ async def _pipeline(
     valor_min: float,
     valor_max: float,
     itens_min: int,
+    itens_max: int,
+    max_licitacoes: int,
     dias_min_pregao: int,
     dias_busca: int,
     uf: str | None,
+    excluir_srp: bool,
     max_buscas: int,
     output_dir: Path,
     template: Path | None,
 ) -> None:
-    """Full pipeline: collect -> extract -> search -> evaluate -> excel."""
+    """Full pipeline: collect -> extract -> search -> compare -> excel."""
     import os
     from anthropic import AsyncAnthropic
     from licitacao_auto.pncp import (
-        buscar_licitacoes, filtrar_licitacoes, buscar_itens_licitacao,
-        buscar_link_edital, eh_licitacao_material,
+        PNCPClient, buscar_licitacoes, filtrar_licitacoes,
+        buscar_itens_batch, eh_licitacao_material,
     )
     from licitacao_auto.extracao import extrair_itens
     from licitacao_auto.pesquisa import buscar_precos_batch
-    from licitacao_auto.avaliacao import avaliar_margem
+    from licitacao_auto.agente_precos import analisar_viabilidade
     from licitacao_auto.excel import gerar_planilha
 
     with Progress(
@@ -72,39 +81,43 @@ async def _pipeline(
         TextColumn("[progress.description]{task.description}"),
         console=console,
     ) as progress:
-        task = progress.add_task("Buscando licitacoes no PNCP...", total=None)
-        licitacoes = await buscar_licitacoes(dias_busca=dias_busca)
-        licitacoes = filtrar_licitacoes(
-            licitacoes,
-            valor_min=valor_min,
-            valor_max=valor_max,
-            itens_min=itens_min,
-            dias_min_pregao=dias_min_pregao,
-            uf=uf,
-        )
-        progress.update(task, description=f"Encontradas {len(licitacoes)} licitacoes apos filtros basicos")
+        task = progress.add_task("Conectando ao PNCP (browser)...", total=None)
 
-        if not licitacoes:
-            console.print("[yellow]Nenhuma licitacao encontrada com os filtros informados.[/yellow]")
-            return
+        async with PNCPClient() as pncp:
+            progress.update(task, description="Buscando licitacoes no PNCP...")
+            licitacoes = await buscar_licitacoes(pncp, dias_busca=dias_busca)
+            licitacoes = filtrar_licitacoes(
+                licitacoes,
+                valor_min=valor_min,
+                valor_max=valor_max,
+                dias_min_pregao=dias_min_pregao,
+                uf=uf,
+                excluir_srp=excluir_srp,
+            )
+            progress.update(task, description=f"Encontradas {len(licitacoes)} licitacoes apos filtros basicos")
 
-        import httpx
-        progress.update(task, description=f"Carregando itens e links de {len(licitacoes)} licitacoes...")
-        async with httpx.AsyncClient(timeout=60) as http_client:
-            for j, lic in enumerate(licitacoes):
-                progress.update(task, description=f"Carregando itens/links {j+1}/{len(licitacoes)}...")
-                lic.itens_raw = await buscar_itens_licitacao(lic, client=http_client)
-                lic.link_sistema_origem = await buscar_link_edital(lic, client=http_client)
+            if not licitacoes:
+                console.print("[yellow]Nenhuma licitacao encontrada com os filtros informados.[/yellow]")
+                return
+
+            progress.update(task, description=f"Carregando itens de {len(licitacoes)} licitacoes...")
+            await buscar_itens_batch(licitacoes, pncp)
 
         antes = len(licitacoes)
         licitacoes = [lic for lic in licitacoes if eh_licitacao_material(lic)]
+        licitacoes = [lic for lic in licitacoes if len(lic.itens_raw) >= itens_min]
+        if itens_max > 0:
+            licitacoes = [lic for lic in licitacoes if len(lic.itens_raw) <= itens_max]
         descartadas = antes - len(licitacoes)
         if descartadas:
-            progress.update(task, description=f"Descartadas {descartadas} licitacoes de servico")
+            progress.update(task, description=f"Descartadas {descartadas} licitacoes (servico, itens ou SRP)")
 
         if not licitacoes:
             console.print("[yellow]Nenhuma licitacao de material encontrada.[/yellow]")
             return
+
+        if max_licitacoes > 0 and len(licitacoes) > max_licitacoes:
+            licitacoes = licitacoes[:max_licitacoes]
 
         progress.update(task, description=f"{len(licitacoes)} licitacoes de material para analisar")
 
@@ -112,6 +125,7 @@ async def _pipeline(
         brave_key = os.environ.get("BRAVE_API_KEY", "")
 
         resultados = []
+        buscas_restantes = max_buscas
         for i, lic in enumerate(licitacoes):
             progress.update(task, description=f"Analisando licitacao {i+1}/{len(licitacoes)}...")
 
@@ -126,11 +140,12 @@ async def _pipeline(
                 task,
                 description=f"Pesquisando precos ({len(termos)} itens) - licitacao {i+1}/{len(licitacoes)}",
             )
-            busca = await buscar_precos_batch(termos, api_key=brave_key, max_buscas=max_buscas)
+            busca = await buscar_precos_batch(termos, api_key=brave_key, max_buscas=max(0, buscas_restantes))
+            buscas_restantes -= len(busca)
 
-            progress.update(task, description=f"Avaliando margem - licitacao {i+1}/{len(licitacoes)}")
+            progress.update(task, description=f"Comparando precos e especificacoes - licitacao {i+1}/{len(licitacoes)}")
             try:
-                avaliacao = await avaliar_margem(extracao, busca, client=claude_client)
+                avaliacao = await analisar_viabilidade(extracao, busca, client=claude_client)
             except Exception as e:
                 console.print(f"[red]Erro ao avaliar margem de {lic.numero}: {e}[/red]")
                 continue

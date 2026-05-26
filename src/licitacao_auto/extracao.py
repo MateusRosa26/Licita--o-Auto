@@ -47,13 +47,15 @@ Receba os dados de uma licitacao e extraia os itens.
 
 Para cada item:
 - Normalize o nome (remova codigos, abreviacoes desnecessarias)
-- Gere um termo de busca otimizado para encontrar o preco em lojas confiaveis brasileiras. O termo deve incluir o nome do produto + "preco" + o nome de uma loja confiavel relevante para o tipo de produto:
-  * Material de escritorio/papelaria: incluir "kalunga" ou "staples"
-  * Eletronicos/informatica: incluir "kabum" ou "amazon"
-  * Material de construcao: incluir "leroy merlin" ou "telhanorte"
-  * Material hospitalar/laboratorio: incluir "cirurgica express" ou "shopfisio"
-  * Alimentos/generos alimenticios: incluir "assai atacadista" ou "atacadao"
-  * Outros produtos: incluir "mercado livre" ou "magazine luiza"
+- Gere um termo de busca otimizado para encontrar o preco em lojas brasileiras online.
+  O termo deve ser descritivo e incluir especificacoes relevantes para encontrar o produto exato:
+  * Inclua marca e modelo se especificados no edital
+  * Inclua dimensoes, capacidade ou gramatura quando relevante
+  * Inclua "comprar" no termo para priorizar paginas de produto
+  * NAO inclua nomes de lojas especificas (a busca ja filtra por sites .com.br)
+  * Exemplo bom: "papel sulfite a4 75g resma 500 folhas comprar"
+  * Exemplo bom: "nobreak senoidal 1400va bivolt comprar"
+  * Exemplo ruim: "papel a4 kalunga preco" (muito generico, loja especifica)
 - Normalize unidades (ex: "Caixa 50un por R$60" deve virar valor unitario R$1,20)
 - Mantenha quantidades e valores estimados
 
